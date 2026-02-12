@@ -21,7 +21,7 @@ public class ExpenseService {
 	public String saveExpense(Expense expense) {
 		expenseRepository.save(expense);
 		
-		if(expense.getAmount()>1000) {
+		if(expense.getAmount()>10000) {
 			return "Warning: High spending detected!";
 		}
 		
