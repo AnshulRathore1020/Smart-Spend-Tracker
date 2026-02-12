@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class ExpenseController {
@@ -31,8 +32,11 @@ public class ExpenseController {
 
     
     @PostMapping("/saveExpense")
-    public String saveExpense(@ModelAttribute("expense") Expense expense) {
-        expenseService.saveExpense(expense);
-        return "redirect:/"; 
+    public String saveExpense(@ModelAttribute("expense") Expense expense, RedirectAttributes ra) {
+        String message = expenseService.saveExpense(expense);
+        if(message.contains("Warning")) {
+            ra.addFlashAttribute("warn", message);
+        }
+        return "redirect:/";
     }
 }

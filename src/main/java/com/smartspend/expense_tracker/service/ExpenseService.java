@@ -18,8 +18,14 @@ public class ExpenseService {
         return expenseRepository.findAll();
     }
 	
-	public void saveExpense(Expense expense) {
+	public String saveExpense(Expense expense) {
 		expenseRepository.save(expense);
+		
+		if(expense.getAmount()>1000) {
+			return "Warning: High spending detected!";
+		}
+		
+		return "Success";
 	}
 	
 	
